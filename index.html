@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Page privée</title>
+<style>body{font:20px/1.5 sans-serif;color:#0c3440;margin:12vh 8vw;max-width:32em}</style></head><body><p id="m">Ouverture…</p><script>
+window.CLE=location.hash.slice(1).split('/')[0];
+window.dechiffre=async b=>{const d=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));const k=await crypto.subtle.importKey('raw',d(CLE),'AES-GCM',false,['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
+(async()=>{try{const b=await(await fetch('page.bin',{cache:'no-cache'})).arrayBuffer(),t=new TextDecoder().decode(await dechiffre(b));document.open();document.write(t);document.close()}catch(e){document.getElementById('m').textContent='Ce lien est incomplet. Demande le lien entier, il se termine par une suite de lettres après le signe #.';addEventListener('hashchange',()=>location.reload())}})();
+</script></body></html>
